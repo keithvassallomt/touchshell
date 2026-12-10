@@ -264,11 +264,11 @@ Two gestures, one toggle:
 
 A floating action button that expands into a **Cut / Copy / Paste / Select All / Keyboard** bar. The action buttons synthesise `Ctrl+X`, `Ctrl+C`, `Ctrl+V`, `Ctrl+A` to the focused app, so it works wherever those shortcuts work — including GTK4 apps where touch text selection is otherwise unusable. The Keyboard item force-summons the on-screen keyboard.
 
-You can drag the FAB anywhere on the primary monitor; its position is persisted. If you turn off **Always show the FAB**, you can summon the action bar with a three-finger tap anywhere on the screen instead.
+You can drag the FAB anywhere on the primary monitor; its position is persisted. If you'd rather not have a button on screen, set **Open the bar with** to **Three-finger tap** and tap anywhere with three fingers to open the bar instead. Three-finger taps are only watched for in that mode, so they stay free for other gestures and extensions otherwise.
 
 **Options**
-- **Activation** — Off / Auto / Always (default: **Auto**).
-- **Always show the FAB** — when on (default), a translucent FAB lives in the corner; when off, only the three-finger tap summons the bar.
+- **Activation**: Off / Auto / Always (default: **Auto**). The Quick Settings switch turns the whole feature off and back on.
+- **Open the bar with**: **Corner button** (default), a translucent FAB in the corner, or **Three-finger tap**, which hides the FAB.
 
 ---
 

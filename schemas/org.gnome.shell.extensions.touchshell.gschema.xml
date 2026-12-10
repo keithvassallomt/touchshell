@@ -7,6 +7,11 @@
     <value nick="always" value="2"/>
   </enum>
 
+  <enum id="org.gnome.shell.extensions.touchshell.text-action-trigger">
+    <value nick="button" value="0"/>
+    <value nick="three-finger-tap" value="1"/>
+  </enum>
+
   <schema id="org.gnome.shell.extensions.touchshell"
           path="/org/gnome/shell/extensions/touchshell/">
 
@@ -242,15 +247,29 @@
       </description>
     </key>
 
+    <key name="text-action-fab-trigger"
+         enum="org.gnome.shell.extensions.touchshell.text-action-trigger">
+      <default>'button'</default>
+      <summary>How to open the text-action bar</summary>
+      <description>
+        "button" (default) shows a translucent FAB in the corner of
+        the primary monitor; tap it to open the Cut / Copy / Paste /
+        Select All bar. "three-finger-tap" hides the FAB and opens
+        the bar wherever three fingers tap the screen together.
+        The three-finger tap is only watched for in that mode.
+      </description>
+    </key>
+
+    <!-- TODO: remove text-action-fab-show-button in a later release.
+         Kept only so TextActionController._migrateShowButtonKey can
+         carry a hidden-FAB choice over into text-action-fab-trigger
+         on first run after the change. -->
     <key name="text-action-fab-show-button" type="b">
       <default>true</default>
-      <summary>Always show the floating action button</summary>
+      <summary>Deprecated; use text-action-fab-trigger</summary>
       <description>
-        When enabled (default), a translucent FAB is always visible
-        in the corner of the primary monitor; tap it to open the
-        Cut / Copy / Paste / Select All bar. When disabled, the FAB
-        is hidden and a three-finger tap anywhere on the screen
-        summons the bar directly.
+        Replaced by text-action-fab-trigger. Kept for a one-shot
+        value migration on first run after the change.
       </description>
     </key>
 
