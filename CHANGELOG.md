@@ -5,6 +5,17 @@ All notable changes to Touchshell are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6] - 2026-12-10
+
+### Changed
+
+- **Choose how to open the text-action bar**: the "Always show the FAB" switch is now an **Open the bar with** choice: **Corner button** (default) or **Three-finger tap**, which hides the button. If you had hidden the FAB, you're moved to Three-finger tap automatically.
+- **The Quick Settings "Touch text-action FAB" switch now turns the feature off and on**, like the other switches in that menu. It used to hide the corner button, which also left the three-finger tap active.
+
+### Fixed
+
+- **Three-finger tap opened the text-action bar even with the corner button showing**: the tap was meant to open the bar only when the button was hidden, but it was active whenever the FAB was on. That took three-finger taps, and likely the start of three-finger swipes, away from GNOME and other extensions. It's now only watched for when **Open the bar with** is set to Three-finger tap. Thanks to [@rexendevar](https://github.com/rexendevar) for the report ([#7](https://github.com/keithvassallomt/touchshell/issues/7)).
+
 ## [1.5] - 2026-11-20
 
 ### Added
