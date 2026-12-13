@@ -5,6 +5,13 @@ All notable changes to Touchshell are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7] - 2026-12-13
+
+### Fixed
+
+- **Mouse clicks on the panel's right third and centre went through Touchshell instead of the panel buttons**: the top-right and top-centre swipes covered their part of the panel with an invisible layer that caught every click and replayed it as "toggle this button's menu". Buttons that handle their own clicks were bypassed, so Status Tray's click actions did nothing there and every click opened the icon's menu. Middle and right clicks also opened the menu, and menus opened on release instead of on press. The layer is gone: mouse clicks now reach the panel exactly as they do without Touchshell.
+- **Swipes from the panel no longer need that layer**: when a touch lands on a panel button inside a swipe zone, Touchshell now stops the button opening its menu until the touch is over. A swipe opens Quick Settings or the notification list as before, and a tap opens the button's menu when you lift your finger. Panel buttons that don't handle touch themselves no longer get a tap replayed for them. For Status Tray icons this means a touch tap does nothing until Status Tray handles touch itself.
+
 ## [1.6] - 2026-12-10
 
 ### Changed
